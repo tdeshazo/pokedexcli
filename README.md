@@ -15,5 +15,5 @@ Practicing Go with [Build a Pokedex in Go](https://www.boot.dev/courses/build-po
 
 ### Roadmap
 
-- [ ] Create `ListAreas` tests
-- [ ] Implement `ListAreas` in REPL
+- [ ] Create `GetAreas` tests
+- [ ] Implement `GetAreas` in REPL

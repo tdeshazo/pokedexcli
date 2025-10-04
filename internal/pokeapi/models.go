@@ -1,9 +1,9 @@
 package pokeapi
 
-type ListAreasParams struct {
-	Offset int `json:"offset"`
-	Limit  int `json:"limit"`
-}
+//	type ListAreasParams struct {
+//		Offset int `json:"offset"`
+//		Limit  int `json:"limit"`
+//	}
 type ListAreas struct {
 	Count    int            `json:"count"`
 	Next     string         `json:"next"`

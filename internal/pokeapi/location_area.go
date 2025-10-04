@@ -1,51 +1,38 @@
 package pokeapi
 
 import (
-	"context"
+	"encoding/json"
+	"io"
 	"net/http"
-	"net/url"
-	"strconv"
 )
 
-// GET /v2/location-area/
-func (c *Client) ListAreas(ctx context.Context, p ListAreasParams) ([]ListAreas, error) {
-	// build query string
-	qs := url.Values{}
-	if p.Limit > 0 {
-		qs.Set("limit", strconv.Itoa(p.Limit))
-	}
-	if p.Offset > 0 {
-		qs.Set("offset", strconv.Itoa(p.Offset))
+func (c *Client) GetLocations(pageURL *string) (ListAreas, error) {
+	url := baseURL + "/location-area"
+	if pageURL != nil {
+		url = *pageURL
 	}
 
-	// assemble path
-	path := "/v2/location-area"
-	if enc := qs.Encode(); enc != "" {
-		path += "?" + enc
-	}
-
-	req, err := c.newRequest(ctx, http.MethodGet, path, nil)
+	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
-		return nil, err
+		return ListAreas{}, err
 	}
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		return nil, err
+		return ListAreas{}, err
 	}
-	if err := checkErr(resp); err != nil {
-		return nil, err
+	defer resp.Body.Close()
+
+	dat, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return ListAreas{}, err
 	}
 
-	var out struct {
-		Items []ListAreas `json:"results"`
+	locationsResp := ListAreas{}
+	err = json.Unmarshal(dat, &locationsResp)
+	if err != nil {
+		return ListAreas{}, err
 	}
-	if err := decodeJSON(resp, &out); err != nil {
-		return nil, err
-	}
-	return out.Items, nil
+
+	return locationsResp, nil
 }
-
-// TODO
-
-// GET /v2/location-area/{id or name}
