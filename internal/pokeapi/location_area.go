@@ -7,7 +7,10 @@ import (
 )
 
 func (c *Client) GetLocations(pageURL *string) (ListAreas, error) {
+	// Uninitialized next/prev
 	url := baseURL + "/location-area"
+
+	// Supplied by ListArea
 	if pageURL != nil {
 		url = *pageURL
 	}
